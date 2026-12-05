@@ -43,8 +43,6 @@
   --tele-logo: url("../img/tele/tele-trans-100.png");
 
   /* dark-colored images, reused by dark, black and blue (see "secondary images") */
-  --img-lava-right-dark: url("../img/lava/lava-right-dark.webp");
-  --img-lava-left-dark: url("../img/lava/lava-left-dark.webp");
   --img-bell-dark: url("../img/bell/bell_inactive-20x20-dark.webp");
 }
 
@@ -69,6 +67,7 @@
   --bg-row-hl: #212426; /* highlighted datatable row */
   --bg-row-hl-strong: #2c3033; /* highlighted status row */
   --bg-copy: #444444; /* backgrounf color of copy button on hover */
+  /* --bg-row-hover-hl: #292929; backgrounf color of any table row on hover */
 
   /* ----- text ----- */
   --text: #eeeeee;
@@ -162,8 +161,8 @@
   --ace-invalid: #f44747;
 
   /* secondary images */
-  --lava-right: var(--img-lava-right-dark);
-  --lava-left: var(--img-lava-left-dark);
+  --lava-right: url("../img/lava/lava-right-dark.webp");
+  --lava-left: url("../img/lava/lava-left-dark.webp");
   --bell: var(--img-bell-dark);
 
   --cf-logo: url("../img/cf/codeforces-logo-dark.webp");
@@ -284,8 +283,8 @@
   --ace-invalid: #f44747;
 
   /* secondary images */
-  --lava-right: var(--img-lava-right-dark);
-  --lava-left: var(--img-lava-left-dark);
+  --lava-right: url("../img/lava/lava-right-dark.webp");
+  --lava-left: url("../img/lava/lava-left-dark.webp");
   --bell: var(--img-bell-dark);
 
   --cf-logo: url("../img/cf/codeforces-logo-black.webp");
@@ -313,6 +312,7 @@
   --bg-row-hl: #dcf2f9;
   --bg-row-hl-strong: #e7c6ff;
   --bg-copy: #ff8fa3;
+  --bg-row-hover-hl: #292929;
 
   /* ----- text ----- */
   --text: #472836;
@@ -405,10 +405,8 @@
   --ace-xml-pe: #654555;
   --ace-invalid: #a30012;
 
-  /* secondary images:
-     --lava-* and --bell are intentionally not set. Love keeps the site's own
-     menu lava and bell images (see the ASSETS section), so only the logo is set. */
-
+  --lava-right: url("../img/lava/lava-right-love.webp");
+  --lava-left: url("../img/lava/lava-left-love.webp");
   --cf-logo: url("../img/cf/codeforces-logo-love.webp");
 }
 
@@ -418,8 +416,8 @@
 
 :root[data-theme="blue"] {
   /* ----- surfaces ----- */
-  --bg: hsl(223, 45%, 8%);
-  --bg-raised: hsl(221, 40%, 13.5%);
+  --bg: #0b101e;
+  --bg-raised: #151d30;
   --bg-control: #202b40;
   --bg-field: #293750;
   --bg-muted: #202a3c;
@@ -525,8 +523,8 @@
   --ace-invalid: #ff6b81;
 
   /* secondary images */
-  --lava-right: var(--img-lava-right-dark);
-  --lava-left: var(--img-lava-left-dark);
+  --lava-right: url("../img/lava/lava-right-blue.webp");
+  --lava-left: url("../img/lava/lava-left-blue.webp");
   --bell: var(--img-bell-dark);
 
   --cf-logo: url("../img/cf/codeforces-logo-blue.webp");
@@ -605,6 +603,24 @@
     border-radius: var(--r-sm);
     background-color: var(--bg-raised) !important;
   }
+
+  .alert {
+    text-shadow: none !important;
+  }
+
+  .alert.alert-info.diff-notifier {
+    background-color: var(--bg-row-hl-strong) !important;
+  }
+
+  div.diff-popup ins[style^="background:#80ff80"] {
+    background-color: var(--bg-row-hl-strong) !important;
+  }
+
+  /* .datatable tr:hover .dark,
+  tr:hover td,
+  & body .roundbox tr:hover .dark {
+    background-color: red !important;
+  } */
 
   /* ===== Text ===== */
 
@@ -758,6 +774,12 @@
     -webkit-text-fill-color: var(--soft) !important;
   }
 
+  table a[href^="/contest"]:hover,
+  table a[href^="/problemset/problem/"]:hover,
+  #sidebar a[href^="/contest"]:hover {
+    text-decoration: underline !important;
+  }
+
   /* ===== Borders ===== */
   .roundbox,
   .sidebar-menu ul li,
@@ -814,11 +836,11 @@
 
   .comment-table {
     padding: 8px !important;
-    border: var(--dash-width) dashed var(--soft) !important;
+    border: 0px dashed transparent !important;
   }
 
   .comment-table.highlight-blue {
-    border: var(--dash-width) dashed var(--accent-soft) !important;
+    border: 0px dashed transparent !important;
   }
 
   div._CatalogViewFrame_catalog > div._catalogNode,
