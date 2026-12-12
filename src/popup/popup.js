@@ -82,8 +82,6 @@
     );
 
     root.dataset.value = opt.dataset.value;
-    list.hidden = true;
-    root.classList.remove("open");
   }
 
   // Set the initial settings
@@ -106,6 +104,13 @@
 
     list.hidden = isOpen;
     root.classList.toggle("open", !isOpen);
+
+    // when opening, scroll so the selected theme and the one after it are visible
+    if (!isOpen) {
+      const selected = list.querySelector(".selected");
+      const target = selected?.nextElementSibling ?? selected;
+      target?.scrollIntoView({ block: "nearest" });
+    }
   });
 
   // Select a theme when clicked

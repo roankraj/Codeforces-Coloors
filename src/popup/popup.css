@@ -6,6 +6,8 @@
   --text: #ececf1;
   --muted: #9a9aa8;
   --focus: #7aa2ff;
+  --selected: #30305e; /* rgba(69, 69, 169, 0.42) flattened onto --panel */
+  --selected-hover: #353570; /* selected row while hovered or focused */
   --r: 6px;
 }
 
@@ -44,12 +46,13 @@ body {
 }
 
 .dd-btn {
+  --row-bg: var(--panel); /* the swatch ring reads this */
   display: flex;
   align-items: center;
   gap: 10px;
   width: 100%;
   padding: 9px 10px;
-  background: var(--panel);
+  background: var(--row-bg);
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: var(--r);
@@ -59,7 +62,7 @@ body {
 }
 
 .dd-btn:hover {
-  background: var(--hover);
+  --row-bg: var(--hover);
 }
 
 .dd-btn:focus-visible,
@@ -86,15 +89,12 @@ body {
   transform: rotate(180deg);
 }
 
+/* The ring is a solid color that follows the row behind it (--row-bg),
+   so it blends in for every state: normal, hover, focus, selected. */
 .swatches {
   display: flex;
   flex: none;
-  --ring: var(--panel);
-}
-.dd-btn:hover .swatches,
-.dd-opt:hover .swatches,
-.dd-opt:focus .swatches {
-  --ring: var(--hover);
+  --ring: var(--row-bg, var(--panel));
 }
 
 .swatches i {
@@ -122,12 +122,32 @@ body {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--r);
+
+  /* stay inside the popup and scroll instead of growing it */
+  max-height: 160px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
 }
+
+.dd-list::-webkit-scrollbar {
+  width: 8px;
+}
+.dd-list::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+}
+.dd-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 .dd-list[hidden] {
   display: none;
 }
 
 .dd-opt {
+  --row-bg: var(--panel);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -135,14 +155,14 @@ body {
   border-radius: 4px;
   cursor: pointer;
   border: none;
-  background-color: inherit;
+  background: var(--row-bg);
   color: var(--text);
   width: 100%;
 }
 
 .dd-opt:hover,
 .dd-opt:focus {
-  background: var(--hover);
+  --row-bg: var(--hover);
   outline: none;
 }
 .dd-opt:focus-visible {
@@ -151,7 +171,11 @@ body {
 }
 
 .dd-opt.selected {
-  font-weight: 600;
+  --row-bg: var(--selected);
+}
+.dd-opt.selected:hover,
+.dd-opt.selected:focus {
+  --row-bg: var(--selected-hover);
 }
 
 .utils {

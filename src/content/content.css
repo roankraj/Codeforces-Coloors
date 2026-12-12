@@ -62,8 +62,8 @@
   --bg-code: #181818; /* code blocks in source popup */
   --bg-tt: #d5d5d5; /* inline .tt snippets */
   --bg-sample-hl: #6b6b85; /* highlighted sample test line */
-  --bg-row-rejected: #403939; /* contest problem row */
-  --bg-row-accepted: #332d2d; /* contest problem row */
+  --bg-row-rejected: #651d34; /* contest problem row*/
+  --bg-row-accepted: #1d5f3f; /* contest problem row */
   --bg-row-hl: #212426; /* highlighted datatable row */
   --bg-row-hl-strong: #2c3033; /* highlighted status row */
   --bg-copy: #444444; /* backgrounf color of copy button on hover */
@@ -185,8 +185,8 @@
   --bg-code: #181818; /* code blocks in source popup */
   --bg-tt: #d5d5d5; /* inline .tt snippets */
   --bg-sample-hl: hsl(240, 18%, 41.4%); /* highlighted sample test line */
-  --bg-row-rejected: #403939; /* contest problem row */
-  --bg-row-accepted: #332d2d; /* contest problem row */
+  --bg-row-rejected: #692b3a;
+  --bg-row-accepted: #1a6641;
   --bg-row-hl: #212426; /* highlighted datatable row */
   --bg-row-hl-strong: #2c3033; /* highlighted status row */
   --bg-copy: #444444; /* backgrounf color of copy button on hover */
@@ -307,8 +307,8 @@
   --bg-code: #ffa6c1;
   --bg-tt: #d5d5d5;
   --bg-sample-hl: #e2e3bf;
-  --bg-row-rejected: #ffc6ff;
-  --bg-row-accepted: #bdb2ff;
+  --bg-row-rejected: #ef7688;
+  --bg-row-accepted: #a6dfb2;
   --bg-row-hl: #dcf2f9;
   --bg-row-hl-strong: #e7c6ff;
   --bg-copy: #ff8fa3;
@@ -425,8 +425,8 @@
   --bg-code: hsl(218, 41.8%, 10%);
   --bg-tt: hsl(218, 100%, 94%);
   --bg-sample-hl: hsl(218, 36.5%, 36.3%);
-  --bg-row-rejected: #203b38;
-  --bg-row-accepted: #382b3b;
+  --bg-row-rejected: #6c2a46;
+  --bg-row-accepted: #146a52;
   --bg-row-hl: #1b2738;
   --bg-row-hl-strong: hsl(217, 35%, 20%);
   --bg-copy: #34435e;
@@ -530,6 +530,259 @@
   --cf-logo: url("../img/cf/codeforces-logo-blue.webp");
 }
 
+:root[data-theme="green"] {
+  /* ----- surfaces ----- */
+  --bg: #00150c; /* page */
+  --bg-raised: #032115; /* boxes, cards, tables, popups */
+  --bg-control: #0f2d20; /* buttons, selects, even sample lines */
+  --bg-field: #1a372a; /* text fields, hover fill, odd sample lines */
+  --bg-muted: #0a281c; /* spoilers */
+  --bg-editor: #042216; /* markItUp comment editor */
+  --bg-code: #011a10; /* code blocks in source popup */
+  --bg-tt: #c1f6dc; /* inline .tt snippets */
+  --bg-sample-hl: #225942; /* highlighted sample test line */
+  --bg-row-rejected: #69293b;
+  --bg-row-accepted: #116c45;
+  --bg-row-hl: #002a1a; /* highlighted datatable row */
+  --bg-row-hl-strong: #013523; /* highlighted status row */
+  --bg-copy: #244234; /* copy button on hover */
+  --bg-row-hover-hl: #0a281c; /* any table row on hover */
+
+  /* ----- text ----- */
+  --text: #e1eae5;
+  --text-strong: #f8fbf9; /* problem statement, titles */
+  --text-muted: #8ea599; /* countdown, small print in sideboxes */
+  --text-notice: #032115; /* notice box under the page (kept nearly invisible) */
+  --text-tt: #001c10; /* on --bg-tt */
+  --text-alert: #111111; /* on .alert-warning (site-owned light bg) */
+  --text-pagination-active: #001c10; /* on the active page chip */
+
+  /* ----- links ----- */
+  --soft: #a8edce; /* links, focus ring, active pagination, scrollbar thumb */
+  --soft-hover: #90faca;
+  --link-red: #dce8e2;
+  --link-reply: #c6d5cd; /* reply / info links in comments */
+
+  /* ----- borders ----- */
+  --border: #223f32;
+  --border-control: #294739;
+  --dash-width: 2px; /* dashed comment outline */
+
+  /* ----- accents ----- */
+  --accent: #20c88f; /* captions, contest phase */
+  --accent-link: #11c9ce; /* language chooser */
+  --accent-heading: #8fcc60; /* topic titles */
+  --accent-active: #09bb84; /* current tab, contest links, verdicts */
+  --accent-soft: #8bd7b3; /* highlighted comment outline */
+
+  /* ----- activity heatmap ----- */
+  --hm-0: #0f2d20;
+  --hm-1: #5bf0b4;
+  --hm-2: #20c88f;
+  --hm-3: #009e6f;
+  --hm-4: #006f4d;
+  --hm-filter: brightness(0.9); /* applied to non-empty cells */
+
+  /* ----- prettyprint / lstlisting ----- */
+  --pp-bg: #062418;
+  --pp-border: #223f32;
+  --pp-pln: #d7e1dc;
+  --pp-str: #dea5f0;
+  --pp-kwd: #6cd6a8;
+  --pp-com: #89af9c;
+  --pp-typ: #4fd0f1;
+  --pp-lit: #a2bcff;
+  --pp-pun: #adc4b8;
+  --pp-atn: #f7aa6d;
+  --pp-dec: #c5c463;
+  --pp-fun: #ff9daf;
+
+  /* ----- ace: surface + gutter ----- */
+  --ace-bg: #032115;
+  --ace-text: #d7e1dc;
+  --ace-gutter-bg: #032115;
+  --ace-gutter-text: #8ea599;
+  --ace-gutter-cell: #b3c2ba; /* line numbers */
+  --ace-gutter-active-bg: #0b291d; /* same as active line so it reads as one band */
+  --ace-gutter-active-text: #f8fbf9;
+  --ace-cursor: #20c88f;
+  --ace-invisible: #294739;
+  --ace-print-margin: #223f32;
+
+  /* ----- ace: layers ----- */
+  --ace-selection: #00563a;
+  --ace-active-line: #0b291d;
+  --ace-selected-word: #20c88f33;
+  --ace-bracket-bg: #20c88f22;
+  --ace-bracket-border: #20c88f;
+  --ace-step: #4b430f;
+  --ace-stack: #1e4821;
+  --ace-indent-guide: #223f32;
+  --ace-fold: #294739;
+  --ace-fold-border: #032115;
+
+  /* ----- ace: tokens ----- */
+  --ace-keyword: #c5c463;
+  --ace-list: #c5c463;
+  --ace-storage: #6cd6a8;
+  --ace-heading: #f7aa6d;
+  --ace-operator: #adc4b8;
+  --ace-string: #dea5f0;
+  --ace-regex: #f09fd8;
+  --ace-escape: #ff9daf;
+  --ace-comment: #89af9c;
+  --ace-numeric: #a2bcff;
+  --ace-function: #ff9daf;
+  --ace-type: #4fd0f1;
+  --ace-variable: #f7aa6d;
+  --ace-library: #ffbe8d; /* built-in constants */
+  --ace-xml-pe: #adc4b8;
+  --ace-invalid: #f75d59; /* errors stay red in every theme */
+
+  /* secondary images */
+  --lava-right: url("../img/lava/lava-right-mint.webp");
+  --lava-left: url("../img/lava/lava-left-mint.webp");
+  --bell: var(--img-bell-dark);
+
+  --cf-logo: url("../img/cf/codeforces-logo-mint.webp"); /* needs a recolored logo asset */
+}
+
+/* ======================================================================
+   PART 1 - paste next to the other theme blocks (e.g. after THEME: GREEN)
+   ====================================================================== */
+
+/* ======================================================================
+   THEME: SHADOW
+   Neutral near-black, in the same family as dark and black. Main content is
+   flat (no raised surface) and borderless: boxes, cards and tables sit
+   directly on the page color. --border and --border-control are transparent.
+   Sidebar boxes are the opposite: darker than the page, so they read as
+   recessed. Popups and menus use --bg-float so they still stand out.
+   New variables (other themes don't define them, the rules fall back):
+     --bg-float        popups, dropdowns, menus
+     --bg-sidebox      sidebar box surface
+     --bg-sidebox-alt  alternating rows inside sidebar boxes
+   ====================================================================== */
+
+:root[data-theme="shadow"] {
+  /* ----- surfaces ----- */
+  --bg: #181818; /* page */
+  --bg-raised: #181818; /* same as --bg on purpose: main content is flat */
+  --bg-float: #262626; /* popups, dropdowns, menus */
+  --bg-sidebox: #050505; /* sidebar boxes, darker than the page */
+  --bg-sidebox-alt: #121212; /* alternating rows in sidebar boxes */
+  --bg-control: #262626; /* buttons, selects, even sample lines */
+  --bg-field: #444444; /* text fields, hover fill, odd sample lines */
+  --bg-muted: #292929; /* spoilers */
+  --bg-editor: #242424; /* markItUp comment editor */
+  --bg-code: #101010; /* code blocks in source popup */
+  --bg-tt: #d5d5d5; /* inline .tt snippets */
+  --bg-sample-hl: #6b6b85; /* highlighted sample test line */
+  --bg-row-rejected: #6a2a3a; /* contest problem row */
+  --bg-row-accepted: #1a6641; /* contest problem row */
+  --bg-row-hl: #212426; /* highlighted datatable row */
+  --bg-row-hl-strong: #2c3033; /* highlighted status row */
+  --bg-copy: #444444; /* copy button on hover */
+
+  /* ----- text ----- */
+  --text: #eeeeee;
+  --text-strong: #ffffff; /* problem statement, titles */
+  --text-muted: #999999; /* countdown, small print in sideboxes */
+  --text-notice: #222222; /* notice box under the page */
+  --text-tt: #111111; /* on --bg-tt */
+  --text-alert: #111111; /* on .alert-warning */
+  --text-pagination-active: #111111; /* on the active page chip */
+
+  /* ----- links ----- */
+  --soft: #cccccc; /* links, focus ring, active pagination, scrollbar thumb */
+  --soft-hover: #d5d5d5;
+  --link-red: #ededed;
+  --link-reply: #cccccc; /* reply / info links in comments */
+
+  /* ----- borders ----- */
+  --border: #444444; /* main content is borderless */
+  --border-control: transparent;
+  --dash-width: 2px; /* dashed comment outline */
+
+  /* ----- accents ----- */
+  --accent: #5a8af2; /* captions, contest phase */
+  --accent-link: #5c8ffd; /* language chooser */
+  --accent-heading: #5b87ec; /* topic titles */
+  --accent-active: #5a86e6; /* current tab, contest links, verdicts */
+  --accent-soft: #80a8ff; /* highlighted comment outline */
+
+  /* ----- activity heatmap ----- */
+  --hm-0: #292929;
+  --hm-1: #91da9e;
+  --hm-2: #40c463;
+  --hm-3: #30a14e;
+  --hm-4: #216e39;
+  --hm-filter: brightness(0.9); /* applied to non-empty cells */
+
+  /* ----- prettyprint / lstlisting ----- */
+  --pp-bg: #292929;
+  --pp-border: transparent;
+  --pp-pln: #e4e4e4;
+  --pp-str: #eba17c;
+  --pp-kwd: #7cb8f7;
+  --pp-com: #8fc17a;
+  --pp-typ: #5fdcc4;
+  --pp-lit: #c8e3b2;
+  --pp-pun: #b8c0c8;
+  --pp-atn: #a8e2ff;
+  --pp-dec: #dc92d6;
+  --pp-fun: #f2e3a2;
+
+  /* ----- ace: surface + gutter ----- */
+  --ace-bg: #1e1e1e;
+  --ace-text: #d4d4d4;
+  --ace-gutter-bg: #1e1e1e;
+  --ace-gutter-text: #858585;
+  --ace-gutter-cell: #cccccc; /* line numbers */
+  --ace-gutter-active-bg: #282828; /* same as active line so it reads as one band */
+  --ace-gutter-active-text: #c6c6c6;
+  --ace-cursor: #aeafad;
+  --ace-invisible: #404040;
+  --ace-print-margin: #333333;
+
+  /* ----- ace: layers ----- */
+  --ace-selection: #264f78;
+  --ace-active-line: #282828;
+  --ace-selected-word: #add6ff26;
+  --ace-bracket-bg: #0064001a;
+  --ace-bracket-border: #888888;
+  --ace-step: #5a5a00;
+  --ace-stack: #2f5f1a;
+  --ace-indent-guide: #404040;
+  --ace-fold: #4b4b4b;
+  --ace-fold-border: #1e1e1e;
+
+  /* ----- ace: tokens (VS Code Dark+) ----- */
+  --ace-keyword: #c586c0;
+  --ace-list: #c586c0;
+  --ace-storage: #569cd6;
+  --ace-heading: #569cd6;
+  --ace-operator: #d4d4d4;
+  --ace-string: #ce9178;
+  --ace-regex: #d16969;
+  --ace-escape: #d7ba7d;
+  --ace-comment: #6a9955;
+  --ace-numeric: #b5cea8;
+  --ace-function: #dcdcaa;
+  --ace-type: #4ec9b0;
+  --ace-variable: #9cdcfe;
+  --ace-library: #4fc1ff;
+  --ace-xml-pe: #9a9a9a;
+  --ace-invalid: #f44747;
+
+  /* secondary images */
+  --lava-right: url("../img/lava/lava-right-dark.webp");
+  --lava-left: url("../img/lava/lava-left-dark.webp");
+  --bell: var(--img-bell-dark);
+
+  --cf-logo: url("../img/cf/codeforces-logo-shadow.webp"); /* needs a recolored logo asset (bg #181818) */
+}
+
 /* ======================================================================
    THEME: LIGHT
    Almost nothing is set here on purpose: the wrapper below switches every rule
@@ -593,6 +846,38 @@
   .spoiler-content {
     background-color: var(--bg-muted) !important;
   }
+
+  /* ======================================================================
+   Every theme except shadow falls back to its current values, so nothing
+   changes for them.
+   ====================================================================== */
+
+  /* floating surfaces: popups, dropdowns, menus */
+  div.popup .content,
+  .drafts-popup,
+  .SumoSelect > .optWrapper,
+  .menu-box,
+  .mobile-toolbar-internals,
+  .mobile-toolbar {
+    background-color: var(--bg-float, var(--bg-raised)) !important;
+  }
+
+  /* sidebar boxes */
+  #sidebar .roundbox,
+  #sidebar th,
+  #sidebar td,
+  #swipe-sidebar .roundbox,
+  #swipe-sidebar th,
+  #swipe-sidebar td {
+    background-color: var(--bg-sidebox, var(--bg-raised)) !important;
+  }
+
+  #sidebar .roundbox .dark,
+  #swipe-sidebar .roundbox .dark {
+    background-color: var(--bg-sidebox-alt, var(--bg-field)) !important;
+  }
+
+  /* END */
 
   .bottom-links {
     background-color: transparent !important;
@@ -722,7 +1007,7 @@
   }
 
   .comment-indent span {
-    opacity: 0.2 !important;
+    opacity: 0 !important;
   }
 
   /* ===== Links ===== */
@@ -739,7 +1024,7 @@
   }
 
   & body a:not(:has(img)):hover {
-    filter: brightness(1.36) !important;
+    filter: brightness(1.5) !important;
   }
 
   /* contest links, and the blue wrong-answer verdict on the submission page */
