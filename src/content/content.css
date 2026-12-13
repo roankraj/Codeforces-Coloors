@@ -170,6 +170,12 @@
   --bell: var(--img-bell-dark);
 
   --cf-logo: url("../img/cf/codeforces-logo-dark.webp");
+
+  /* shadow mode variables */
+  --shadow-mix-color: black;
+  --shadow-ref-color: var(--bg);
+  --shadow-sidebox-value: 70%;
+  --shadow-sidebox-alt-value: 90%;
 }
 
 /* ======================================================================
@@ -293,6 +299,11 @@
   --bell: var(--img-bell-dark);
 
   --cf-logo: url("../img/cf/codeforces-logo-black.webp");
+
+  --shadow-mix-color: white;
+  --shadow-ref-color: var(--bg);
+  --shadow-sidebox-value: 94%;
+  --shadow-sidebox-alt-value: 90%;
 }
 
 /* ======================================================================
@@ -414,6 +425,11 @@
   --lava-right: url("../img/lava/lava-right-love.webp");
   --lava-left: url("../img/lava/lava-left-love.webp");
   --cf-logo: url("../img/cf/codeforces-logo-love.webp");
+
+  --shadow-mix-color: black;
+  --shadow-ref-color: var(--bg-raised-copy);
+  --shadow-sidebox-value: 100%;
+  --shadow-sidebox-alt-value: 100%;
 }
 
 /* ======================================================================
@@ -535,6 +551,11 @@
   --bell: var(--img-bell-dark);
 
   --cf-logo: url("../img/cf/codeforces-logo-blue.webp");
+
+  --shadow-mix-color: black;
+  --shadow-ref-color: var(--bg);
+  --shadow-sidebox-value: 70%;
+  --shadow-sidebox-alt-value: 90%;
 }
 
 /* ======================================================================
@@ -589,11 +610,11 @@
 
   /* ----- activity heatmap ----- */
   --hm-0: #0f2d20;
-  --hm-1: #5bf0b4;
-  --hm-2: #20c88f;
-  --hm-3: #009e6f;
+  --hm-1: #97edc9;
+  --hm-2: #4bdda2;
+  --hm-3: #0fb37c;
   --hm-4: #006f4d;
-  --hm-filter: brightness(0.9); /* applied to non-empty cells */
+  --hm-filter: brightness(0.9);
 
   /* ----- prettyprint / lstlisting ----- */
   --pp-bg: #062418;
@@ -657,6 +678,11 @@
   --bell: var(--img-bell-dark);
 
   --cf-logo: url("../img/cf/codeforces-logo-mint.webp"); /* needs a recolored logo asset */
+
+  --shadow-mix-color: black;
+  --shadow-ref-color: var(--bg);
+  --shadow-sidebox-value: 70%;
+  --shadow-sidebox-alt-value: 90%;
 }
 
 /* ======================================================================
@@ -677,8 +703,16 @@
   --pp-border: transparent;
 
   /* make the sidebar boxes darker */
-  --bg-sidebox: color-mix(in srgb, var(--bg) 70%, black);
-  --bg-sidebox-alt: color-mix(in srgb, var(--bg) 50%, black);
+  --bg-sidebox: color-mix(
+    in srgb,
+    var(--shadow-ref-color) var(--shadow-sidebox-value),
+    var(--shadow-mix-color)
+  );
+  --bg-sidebox-alt: color-mix(
+    in srgb,
+    var(--bg) var(--shadow-sidebox-alt-value),
+    var(--shadow-mix-color)
+  );
 }
 
 /* ======================================================================
