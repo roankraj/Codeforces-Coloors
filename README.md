@@ -1,6 +1,6 @@
 # 🎨 Codeforces Coloors
 
-Dark mode and a few other themes for [Codeforces](https://codeforces.com), plus a focus mode for when you just want to solve the problem.
+Dark mode and several other themes for [Codeforces](https://codeforces.com), plus Focus Mode and Shadow Mode.
 
 Works in Chrome, Edge, Brave and Firefox.
 
@@ -8,12 +8,13 @@ Not affiliated with Codeforces, just a fan restyle.
 
 ## What it does
 
-- **Themes:** Dark, Black, Blue, Pink, Light, and Device (follows your OS setting).
+- **Themes:** Dark, Black, Blue, Green, Pink, Light, and Device (follows your OS setting).
   - **Dark** is the default. **Black** is the same look on a pure black page.
   - **Device** switches between Dark and Light to match your OS. It checks when the page loads or when you change the setting, so after changing your OS theme, refresh the tab.
 - **Styles most of the site:** problems, sample tests, tables, comments, submissions, the heatmap, code highlighting, and the code editor.
 - **Matching logos:** the Codeforces and Telegram logos change with the theme.
-- **Focus Mode:** hides the sidebar and widens the content. Toggle it in the popup or press `Ctrl + Shift + F` (`Cmd + Shift + F` on Mac). It works with every theme, including Light.
+- **Focus Mode:** hides the sidebar and widens the content. Toggle it in the popup or with `Alt + Shift + F` in Chromium browsers and `Alt + Shift + G` in Firefox. It works with every theme, including Light.
+- **Shadow Mode:** flattens the main content, keeps menus and popups raised, and darkens sidebar boxes. Toggle it in the popup; it works with every non-Light theme.
 - **Remembers your settings** between tabs and sessions.
 
 Want the original look back? Pick **Light**.
@@ -184,7 +185,7 @@ cf-extension/
 │   │   ├── lava/
 │   │   ├── mobile/
 │   │   └── tele/
-│   └── popup/                 # Theme picker and Focus Mode
+│   └── popup/                 # Theme picker and modes
 │
 ├── manifests/
 │   ├── chrome/                # Chromium manifest
@@ -205,10 +206,11 @@ The build script takes care of generating both distributions, so there is no nee
 
 ## How it works
 
-The popup saves your picks (`theme`, `focus`) to the extension's `storage.local`. The content script on Codeforces reads them and sets two attributes on the `<html>` tag:
+The popup saves your picks (`theme`, `focus`, `shadow`) to the extension's `storage.local`. The content script on Codeforces reads them and sets three attributes on the `<html>` tag:
 
 - `data-theme` selects a theme. `content.css` defines every color as a CSS variable in one block per theme, and all the other rules only use those variables. **Device** is turned into `dark` or `light` by the script, so the CSS never sees it.
 - `data-focus-mode` (`"true"` or `"false"`) turns the Focus Mode rules on or off. These sit at the end of `content.css`, outside the theme rules.
+- `data-shadow-mode` (`"true"` or `"false"`) adjusts the active non-Light theme's surfaces without changing the selected theme.
 
 The **Light** theme turns all the theme overrides off, so you see the normal site.
 

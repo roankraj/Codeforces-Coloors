@@ -5,8 +5,8 @@
   const text = document.getElementById("dd-text");
   const swatches = document.getElementById("dd-swatches");
   const opts = [...list.querySelectorAll(".dd-opt")];
-  const utils = document.querySelector(".utils");
   const focusMode = document.querySelector('[data-util="focus-mode"]');
+  const shadowMode = document.querySelector('[data-util="shadow-mode"]');
 
   // Display keyboard shortcuts where supported
   if (chrome.commands && chrome.commands.getAll) {
@@ -85,11 +85,13 @@
   }
 
   // Set the initial settings
-  chrome.storage.local.get(["theme", "focus"], function (result) {
+  chrome.storage.local.get(["theme", "focus", "shadow"], function (result) {
     const theme = result.theme || "dark";
     const focus = result.focus || "false";
+    const shadow = result.shadow || "false";
 
     focusMode.checked = focus == "true";
+    shadowMode.checked = shadow == "true";
 
     select(
       opts.find(function (opt) {
@@ -108,7 +110,9 @@
     // when opening, scroll so the selected theme and the one after it are visible
     if (!isOpen) {
       const selected = list.querySelector(".selected");
-      const target = selected?.nextElementSibling ?? selected;
+      const target =
+        selected?.closest("li")?.nextElementSibling?.querySelector(".dd-opt") ??
+        selected;
       target?.scrollIntoView({ block: "nearest" });
     }
   });
@@ -138,6 +142,15 @@
     }
   });
 
+  shadowMode.addEventListener("change", async function () {
+    if (shadowMode.checked) {
+      await chrome.storage.local.set({ shadow: "true" });
+    } else {
+      await chrome.storage.local.set({ shadow: "false" });
+    }
+  });
+
+  // For keeping popup ui in sync with commands
   chrome.storage.onChanged.addListener(function (changes, storageArea) {
     if (storageArea === "local" && changes.focus) {
       const focus = changes.focus.newValue || "false";
@@ -150,5 +163,12 @@
       const optSelected = optNameMap.get(theme) ?? optNameMap.get("dark");
       select(optSelected);
     }
+    // no current shortcut for shadow-mode
+
+    // if (storageArea == "local" && changes.shadow) {
+    //   const shadow = changes.shadow.newValue || "false";
+
+    //   if (shadowMode) shadowMode.checked = shadow === "true";
+    // }
   });
 })();

@@ -27,86 +27,88 @@
       </button>
 
       <ul class="dd-list" id="dd-list" hidden>
-        <button
-          class="dd-opt"
-          data-value="dark"
-          data-colors="#111111,#444444,#5183f0"
-        >
-          Dark
-        </button>
-        <button
-          class="dd-opt dd-opt-shortcut"
-          data-value="light"
-          data-colors="#ffffff,#e1e1e1,#3b5998"
-        >
-          Light
-          <div class="shortcut" data-command="toggle-light-theme">
-            Alt + Shift + L
-          </div>
-        </button>
-        <button
-          class="dd-opt"
-          data-value="device"
-          data-colors="#111111,#888888,#ffffff"
-        >
-          Device
-        </button>
+        <li>
+          <button
+            class="dd-opt"
+            data-value="dark"
+            data-colors="#111111,#444444,#5183f0"
+          >
+            Dark
+          </button>
+        </li>
+        <li>
+          <button
+            class="dd-opt dd-opt-shortcut"
+            data-value="light"
+            data-colors="#ffffff,#e1e1e1,#3b5998"
+          >
+            Light
+            <span class="shortcut" data-command="toggle-light-theme">
+              Alt + Shift + L
+            </span>
+          </button>
+        </li>
+        <li>
+          <button
+            class="dd-opt"
+            data-value="device"
+            data-colors="#111111,#888888,#ffffff"
+          >
+            Device
+          </button>
+        </li>
 
-        <button
-          class="dd-opt"
-          data-value="blue"
-          data-colors="#101522,#202b40,#8ab4ff"
-        >
-          Blue
-        </button>
-        <button
-          class="dd-opt"
-          data-value="shadow"
-          data-colors="#181818,#050505,#5a8af2"
-        >
-          Shadow
-        </button>
-        <button
-          class="dd-opt"
-          data-value="black"
-          data-colors="#000000,#eeeeee,#5183f0"
-        >
-          Black
-        </button>
-        <button
-          class="dd-opt"
-          data-value="green"
-          data-colors="#00150c,#032115,#20c88f"
-        >
-          Green
-        </button>
-        <button
-          class="dd-opt"
-          data-value="love"
-          data-colors="#fffffc,#f4bbd3,#ff758f"
-        >
-          Pink
-        </button>
+        <li>
+          <button
+            class="dd-opt"
+            data-value="blue"
+            data-colors="#101522,#202b40,#8ab4ff"
+          >
+            Blue
+          </button>
+        </li>
+        <li>
+          <button
+            class="dd-opt"
+            data-value="black"
+            data-colors="#000000,#eeeeee,#5183f0"
+          >
+            Black
+          </button>
+        </li>
+        <li>
+          <button
+            class="dd-opt"
+            data-value="green"
+            data-colors="#00150c,#032115,#20c88f"
+          >
+            Green
+          </button>
+        </li>
+        <li>
+          <button
+            class="dd-opt"
+            data-value="love"
+            data-colors="#fffffc,#f4bbd3,#ff758f"
+          >
+            Pink
+          </button>
+        </li>
       </ul>
     </div>
 
     <fieldset class="utils">
-      <legend>Utilities</legend>
+      <legend>Utilities & Modes</legend>
       <label class="util">
         <input type="checkbox" data-util="focus-mode" />
         <span>Focus Mode</span>
-        <div class="shortcut" data-command="toggle-focus-mode">
+        <span class="shortcut" data-command="toggle-focus-mode">
           Alt + Shift + F
-        </div>
+        </span>
       </label>
-      <legend>Customization</legend>
       <label class="util">
         <input type="checkbox" data-util="shadow-mode" />
         <span>Shadow Mode</span>
-      </label>
-      <label class="util">
-        <input type="checkbox" data-util="sharp-corners" />
-        <span>Sharp corners</span>
       </label>
     </fieldset>
 

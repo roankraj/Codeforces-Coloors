@@ -1,11 +1,10 @@
-/* Codeforces themes: dark + black + love + blue + light
-   Switch with <html data-theme="dark" | "black" | "love" (called pink on popup only) | "blue" | "light">.
+/* Codeforces themes: dark + black + love (shown as Pink in the popup) + blue + green + light.
+   Switch with <html data-theme="dark" | "black" | "love" | "blue" | "green" | "light">.
    With no data-theme set, dark is used.
 
-   The attribute is set by content.js from the saved popup choice. Two names
-   differ from the popup: "love" is shown as "Pink", and the popup's "Device"
-   option never reaches this file, because content.js turns it into "dark" or
-   "light" (from the OS setting) before setting data-theme.
+   The attribute is set by content.js from the saved popup choice. "Device"
+   never reaches this file because content.js resolves it to "dark" or "light"
+   from the OS setting before setting data-theme.
 
    "light" is the site's own look: every rule below the theme blocks lives inside
    one  :root:not([data-theme="light"]) { ... }  wrapper, so with light nothing
@@ -14,6 +13,10 @@
    Focus Mode is separate from the themes. It is switched by
    <html data-focus-mode="true">, and its rules sit at the very end of the file,
    outside the wrapper, so it also works with light.
+
+   Shadow Mode is also separate from the themes. It is switched by
+   <html data-shadow-mode="true"> and overrides selected theme variables. Its
+   visual rules are inside the non-light wrapper, so it has no effect with light.
 
    Every theme-dependent value is a variable defined in the theme blocks below.
    Everything after them is theme-agnostic and only reads variables.
@@ -24,7 +27,7 @@
      --hm-*     activity heatmap
    Colors are hex (8-digit hex where alpha is needed), apart from a few hsl()
    values in the black and blue themes.
-   Uses CSS nesting (Chrome 120+, Firefox 117+, Safari 17.2+).
+   Uses CSS nesting.
    Inside the wrapper, a leading `&` means <html>; every other selector is
    automatically a descendant of it. */
 
@@ -55,6 +58,7 @@
   /* ----- surfaces ----- */
   --bg: #111111; /* page */
   --bg-raised: #1e1e1e; /* boxes, cards, tables, popups */
+  --bg-raised-copy: #1e1e1e;
   --bg-control: #252525; /* buttons, selects, even sample lines */
   --bg-field: #444444; /* text fields, hover fill, odd sample lines */
   --bg-muted: #292929; /* spoilers */
@@ -178,6 +182,7 @@
   /* ----- surfaces ----- */
   --bg: #000; /* page */
   --bg-raised: #151515; /* boxes, cards, tables, popups */
+  --bg-raised-copy: #151515;
   --bg-control: #222; /* buttons, selects, even sample lines */
   --bg-field: #3d3d3d; /* text fields, hover fill, odd sample lines */
   --bg-muted: #292929; /* spoilers */
@@ -300,6 +305,7 @@
   /* ----- surfaces ----- */
   --bg: #fffffc;
   --bg-raised: #f4bbd3;
+  --bg-raised-copy: #f4bbd3;
   --bg-control: #ff758f;
   --bg-field: #ff8fa3;
   --bg-muted: #f7f5ff;
@@ -418,6 +424,7 @@
   /* ----- surfaces ----- */
   --bg: #0b101e;
   --bg-raised: #151d30;
+  --bg-raised-copy: #151d30;
   --bg-control: #202b40;
   --bg-field: #293750;
   --bg-muted: #202a3c;
@@ -530,10 +537,15 @@
   --cf-logo: url("../img/cf/codeforces-logo-blue.webp");
 }
 
+/* ======================================================================
+   THEME: GREEN
+   ====================================================================== */
+
 :root[data-theme="green"] {
   /* ----- surfaces ----- */
   --bg: #00150c; /* page */
   --bg-raised: #032115; /* boxes, cards, tables, popups */
+  --bg-raised-copy: #032115;
   --bg-control: #0f2d20; /* buttons, selects, even sample lines */
   --bg-field: #1a372a; /* text fields, hover fill, odd sample lines */
   --bg-muted: #0a281c; /* spoilers */
@@ -648,139 +660,25 @@
 }
 
 /* ======================================================================
-   PART 1 - paste next to the other theme blocks (e.g. after THEME: GREEN)
+   SHADOW MODE
+   Applied independently of the selected non-light theme. Main content uses the
+   page surface, while popups and menus retain the theme's original raised
+   surface. Sidebar boxes use darker derived surfaces. When Shadow Mode is off,
+   the fallback values in the rules below preserve the normal theme surfaces.
    ====================================================================== */
 
-/* ======================================================================
-   THEME: SHADOW
-   Neutral near-black, in the same family as dark and black. Main content is
-   flat (no raised surface) and borderless: boxes, cards and tables sit
-   directly on the page color. --border and --border-control are transparent.
-   Sidebar boxes are the opposite: darker than the page, so they read as
-   recessed. Popups and menus use --bg-float so they still stand out.
-   New variables (other themes don't define them, the rules fall back):
-     --bg-float        popups, dropdowns, menus
-     --bg-sidebox      sidebar box surface
-     --bg-sidebox-alt  alternating rows inside sidebar boxes
-   ====================================================================== */
+:root[data-shadow-mode="true"] {
+  /* flatten the main content */
+  --bg-raised: var(--bg);
+  --bg-float: var(--bg-raised-copy);
 
-:root[data-theme="shadow"] {
-  /* ----- surfaces ----- */
-  --bg: #181818; /* page */
-  --bg-raised: #181818; /* same as --bg on purpose: main content is flat */
-  --bg-float: #262626; /* popups, dropdowns, menus */
-  --bg-sidebox: #050505; /* sidebar boxes, darker than the page */
-  --bg-sidebox-alt: #121212; /* alternating rows in sidebar boxes */
-  --bg-control: #262626; /* buttons, selects, even sample lines */
-  --bg-field: #444444; /* text fields, hover fill, odd sample lines */
-  --bg-muted: #292929; /* spoilers */
-  --bg-editor: #242424; /* markItUp comment editor */
-  --bg-code: #101010; /* code blocks in source popup */
-  --bg-tt: #d5d5d5; /* inline .tt snippets */
-  --bg-sample-hl: #6b6b85; /* highlighted sample test line */
-  --bg-row-rejected: #6a2a3a; /* contest problem row */
-  --bg-row-accepted: #1a6641; /* contest problem row */
-  --bg-row-hl: #212426; /* highlighted datatable row */
-  --bg-row-hl-strong: #2c3033; /* highlighted status row */
-  --bg-copy: #444444; /* copy button on hover */
-
-  /* ----- text ----- */
-  --text: #eeeeee;
-  --text-strong: #ffffff; /* problem statement, titles */
-  --text-muted: #999999; /* countdown, small print in sideboxes */
-  --text-notice: #222222; /* notice box under the page */
-  --text-tt: #111111; /* on --bg-tt */
-  --text-alert: #111111; /* on .alert-warning */
-  --text-pagination-active: #111111; /* on the active page chip */
-
-  /* ----- links ----- */
-  --soft: #cccccc; /* links, focus ring, active pagination, scrollbar thumb */
-  --soft-hover: #d5d5d5;
-  --link-red: #ededed;
-  --link-reply: #cccccc; /* reply / info links in comments */
-
-  /* ----- borders ----- */
-  --border: #444444; /* main content is borderless */
+  /* remove control and code-frame borders */
   --border-control: transparent;
-  --dash-width: 2px; /* dashed comment outline */
-
-  /* ----- accents ----- */
-  --accent: #5a8af2; /* captions, contest phase */
-  --accent-link: #5c8ffd; /* language chooser */
-  --accent-heading: #5b87ec; /* topic titles */
-  --accent-active: #5a86e6; /* current tab, contest links, verdicts */
-  --accent-soft: #80a8ff; /* highlighted comment outline */
-
-  /* ----- activity heatmap ----- */
-  --hm-0: #292929;
-  --hm-1: #91da9e;
-  --hm-2: #40c463;
-  --hm-3: #30a14e;
-  --hm-4: #216e39;
-  --hm-filter: brightness(0.9); /* applied to non-empty cells */
-
-  /* ----- prettyprint / lstlisting ----- */
-  --pp-bg: #292929;
   --pp-border: transparent;
-  --pp-pln: #e4e4e4;
-  --pp-str: #eba17c;
-  --pp-kwd: #7cb8f7;
-  --pp-com: #8fc17a;
-  --pp-typ: #5fdcc4;
-  --pp-lit: #c8e3b2;
-  --pp-pun: #b8c0c8;
-  --pp-atn: #a8e2ff;
-  --pp-dec: #dc92d6;
-  --pp-fun: #f2e3a2;
 
-  /* ----- ace: surface + gutter ----- */
-  --ace-bg: #1e1e1e;
-  --ace-text: #d4d4d4;
-  --ace-gutter-bg: #1e1e1e;
-  --ace-gutter-text: #858585;
-  --ace-gutter-cell: #cccccc; /* line numbers */
-  --ace-gutter-active-bg: #282828; /* same as active line so it reads as one band */
-  --ace-gutter-active-text: #c6c6c6;
-  --ace-cursor: #aeafad;
-  --ace-invisible: #404040;
-  --ace-print-margin: #333333;
-
-  /* ----- ace: layers ----- */
-  --ace-selection: #264f78;
-  --ace-active-line: #282828;
-  --ace-selected-word: #add6ff26;
-  --ace-bracket-bg: #0064001a;
-  --ace-bracket-border: #888888;
-  --ace-step: #5a5a00;
-  --ace-stack: #2f5f1a;
-  --ace-indent-guide: #404040;
-  --ace-fold: #4b4b4b;
-  --ace-fold-border: #1e1e1e;
-
-  /* ----- ace: tokens (VS Code Dark+) ----- */
-  --ace-keyword: #c586c0;
-  --ace-list: #c586c0;
-  --ace-storage: #569cd6;
-  --ace-heading: #569cd6;
-  --ace-operator: #d4d4d4;
-  --ace-string: #ce9178;
-  --ace-regex: #d16969;
-  --ace-escape: #d7ba7d;
-  --ace-comment: #6a9955;
-  --ace-numeric: #b5cea8;
-  --ace-function: #dcdcaa;
-  --ace-type: #4ec9b0;
-  --ace-variable: #9cdcfe;
-  --ace-library: #4fc1ff;
-  --ace-xml-pe: #9a9a9a;
-  --ace-invalid: #f44747;
-
-  /* secondary images */
-  --lava-right: url("../img/lava/lava-right-dark.webp");
-  --lava-left: url("../img/lava/lava-left-dark.webp");
-  --bell: var(--img-bell-dark);
-
-  --cf-logo: url("../img/cf/codeforces-logo-shadow.webp"); /* needs a recolored logo asset (bg #181818) */
+  /* make the sidebar boxes darker */
+  --bg-sidebox: color-mix(in srgb, var(--bg) 70%, black);
+  --bg-sidebox-alt: color-mix(in srgb, var(--bg) 50%, black);
 }
 
 /* ======================================================================
@@ -797,7 +695,7 @@
 /* ======================================================================
    RULES (theme-agnostic, variables only)
    Everything from here to the closing brace at the very end of the file is
-   inside the wrapper. A leading `&` means <html>.
+   inside the wrapper.
    ====================================================================== */
 
 :root:not([data-theme="light"]) {
@@ -848,8 +746,7 @@
   }
 
   /* ======================================================================
-   Every theme except shadow falls back to its current values, so nothing
-   changes for them.
+   When Shadow Mode is off, these fallbacks preserve the normal theme surfaces.
    ====================================================================== */
 
   /* floating surfaces: popups, dropdowns, menus */

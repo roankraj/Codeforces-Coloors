@@ -146,6 +146,12 @@ body {
   display: none;
 }
 
+.dd-list > li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .dd-opt {
   --row-bg: var(--panel);
   display: flex;
@@ -194,6 +200,7 @@ body {
   align-items: center;
   gap: 10px;
   padding: 7px 2px;
+  padding-bottom: 5px;
   cursor: pointer;
 }
 
