@@ -169,7 +169,7 @@
   --lava-left: url("../img/lava/lava-left-dark.webp");
   --bell: var(--img-bell-dark);
 
-  --cf-logo: url("../img/cf/codeforces-logo-dark.webp");
+  --bg-block: url("../img/snow/bg-dark.webp");
   --cf-logo-ny: url("../img/cf/ny-codeforces-logo-dark.webp"); /*ny logos have transparent bg*/
   --snow-flakes: url("../img/snow/snow-dark.webp");
 
@@ -301,7 +301,7 @@
   --bell: var(--img-bell-dark);
   --snow-flakes: url("../img/snow/snow-black.webp");
 
-  --cf-logo: url("../img/cf/codeforces-logo-black.webp");
+  --bg-block: url("../img/snow/bg-black.webp");
   --cf-logo-ny: url("../img/cf/ny-codeforces-logo-dark.webp");
 
   --shadow-mix-color: white;
@@ -428,7 +428,7 @@
 
   --lava-right: url("../img/lava/lava-right-love.webp");
   --lava-left: url("../img/lava/lava-left-love.webp");
-  --cf-logo: url("../img/cf/codeforces-logo-love.webp");
+  --bg-block: url("../img/snow/bg-love.webp");
   --cf-logo-ny: url("../img/cf/ny-codeforces-logo-pink.webp");
   --snow-flakes: url("../img/snow/snow-love.webp");
 
@@ -557,7 +557,7 @@
   --bell: var(--img-bell-dark);
   --snow-flakes: url("../img/snow/snow-blue.webp");
 
-  --cf-logo: url("../img/cf/codeforces-logo-blue.webp");
+  --bg-block: url("../img/snow/bg-blue.webp");
   --cf-logo-ny: url("../img/cf/ny-codeforces-logo-dark.webp");
 
   --shadow-mix-color: black;
@@ -686,7 +686,7 @@
   --bell: var(--img-bell-dark);
   --snow-flakes: url("../img/snow/snow-green.webp");
 
-  --cf-logo: url("../img/cf/codeforces-logo-mint.webp"); /* needs a recolored logo asset */
+  --bg-block: url("../img/snow/bg-green.webp");
   --cf-logo-ny: url("../img/cf/ny-codeforces-logo-dark.webp"); /* pink has white text while dark has white */
 
   --shadow-mix-color: black;
@@ -1740,8 +1740,14 @@
     background-image: var(--bell) !important;
   }
 
-  img[alt="Codeforces"] {
-    content: var(--cf-logo) !important;
+  &:not([data-theme="love"])
+    img[alt="Codeforces"]:not([src*="ny-codeforces-logo-with-telegram"]) {
+    content: url("../img/cf/codeforces-logo.webp") !important;
+  }
+
+  &[data-theme="love"]
+    img[alt="Codeforces"]:not([src*="ny-codeforces-logo-with-telegram"]) {
+    content: url("../img/cf/codeforces-logo-light-theme.webp") !important;
   }
 
   img[alt="Telegram"] {
@@ -1785,6 +1791,10 @@
     }
   }
 
+  body:not(:has(img[src*="ny-codeforces-logo-with-telegram"])) {
+    background-image: var(--bg-block) !important;
+  }
+
   &[data-shadow-mode="true"]
     body:has(img[src*="ny-codeforces-logo-with-telegram"]) {
     ._catalogNode,
@@ -1800,6 +1810,10 @@
 
   img[src*="ny-codeforces-logo-with-telegram"] {
     content: var(--cf-logo-ny) !important;
+  }
+
+  img[src*="hsu.png"] {
+    content: url("../img/cf/hsu-logo.webp") !important;
   }
 } /* end of :root:not([data-theme="light"]) wrapper */
 
